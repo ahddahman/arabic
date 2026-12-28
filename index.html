@@ -78,7 +78,6 @@
       color: var(--primary);
     }
 
-    /* Tabs */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -112,7 +111,6 @@
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
     }
 
-    /* Cards & Panels */
     .panel { display: none; }
     .panel.active { display: block; animation: fadeIn 0.25s ease; }
 
@@ -137,7 +135,6 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -163,7 +160,6 @@
     .btn-danger:hover { background: #ffe4e6; }
     .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.84rem; border-radius: 999px; }
 
-    /* Exercise 1 */
     .setup-row {
       display: flex;
       justify-content: center;
@@ -269,7 +265,6 @@
       animation: shake 0.35s ease;
     }
 
-    /* Exercise 2 - Extra vertical space so red tashkeel never overlaps instructions */
     .ex2-instruction {
       color: var(--muted);
       font-size: 0.98rem;
@@ -341,7 +336,6 @@
       margin-top: 0.75rem;
     }
 
-    /* Exercise 3 */
     .match-board {
       position: relative;
       padding: 0.75rem 0;
@@ -397,7 +391,6 @@
       animation: shake 0.35s ease;
     }
 
-    /* Exercise 4 */
     .upload-actions {
       display: flex;
       gap: 0.75rem;
@@ -431,7 +424,6 @@
     }
     .spinner.show { display: block; }
 
-    /* Confetti */
     .confetti-piece {
       position: fixed;
       top: -12px;
@@ -581,7 +573,7 @@
     <section id="ex4" class="panel">
       <div class="card">
         <h2 class="card-title">Handwriting Practice</h2>
-        <p class="instruction">Write the connected word for these letters on paper, then take a photo for review:</p>
+        <p class="instruction">Write the connected word for these letters on paper, then take a photo for automatic AI review:</p>
 
         <div class="flashcard">
           <div id="ex4-letters" class="disconnected-letters arabic"></div>
@@ -620,8 +612,10 @@
   </div>
 
   <script>
+    // Put your Gemini API key here (from https://aistudio.google.com/)
+    const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY";
+
     document.addEventListener('DOMContentLoaded', () => {
-      // ===== Utilities =====
       function shuffle(arr) {
         const a = [...arr];
         for (let i = a.length - 1; i > 0; i--) {
@@ -700,7 +694,6 @@
         return { list: combined.slice(0, Math.min(count, combined.length)), cycleReset };
       }
 
-      // ===== Tabs =====
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -712,7 +705,7 @@
         });
       });
 
-      // ===== EXERCISE 1: Connect Letters (NO kashida) =====
+      // ===== EXERCISE 1: Connect Letters =====
       const EX1_BANK = [
         { id: 1, letters: 'ب ا ب', answer: 'باب', distractors: ['ب اب', 'با ب'] },
         { id: 2, letters: 'ن ا ب', answer: 'ناب', distractors: ['ن اب', 'نا ب'] },
@@ -824,7 +817,7 @@
       });
       document.getElementById('ex1-replay-btn').addEventListener('click', startEx1);
 
-      // ===== EXERCISE 2: Pronunciation (NO tanween, NO shadda, NO diacritic on final letter) =====
+      // ===== EXERCISE 2: Pronunciation =====
       const EX2_BANK = [
         { id: 1, display: 'أَنا', plain: 'انا', guide: 'ana' },
         { id: 2, display: 'بَاب', plain: 'باب', guide: 'baab' },
@@ -1043,7 +1036,7 @@
       document.getElementById('ex3-new-round').addEventListener('click', startEx3);
       startEx3();
 
-      // ===== EXERCISE 4: Handwriting =====
+      // ===== EXERCISE 4: Handwriting (Auto AI Review on Upload) =====
       const EX4_BANK = [
         { id: 1, letters: 'ب ا ب', word: 'باب' },
         { id: 2, letters: 'ب ن ت', word: 'بنت' },
@@ -1075,7 +1068,7 @@
         fb.textContent = '';
       }
 
-      function handleEx4Result(isCorrect) {
+      function handleEx4Result(isCorrect, customMsg) {
         const w = ex4Queue[ex4Index];
         const fb = document.getElementById('ex4-feedback');
         const reveal = document.getElementById('ex4-answer-reveal');
@@ -1083,33 +1076,79 @@
         if (isCorrect) {
           ex4Mastered.add(w.id);
           ex4Wrong.delete(w.id);
-          fb.textContent = 'Excellent! Great handwriting!';
+          fb.textContent = customMsg ? `Excellent! ${customMsg}` : 'Excellent! Great handwriting!';
           fb.className = 'feedback-banner correct show';
           reveal.style.display = 'none';
           playClapSound();
           launchConfetti();
         } else {
           ex4Wrong.add(w.id);
-          fb.textContent = 'Check the letter connections and dots, then try again!';
+          fb.textContent = customMsg || 'Check the letter connections and dots, then try again!';
           fb.className = 'feedback-banner wrong show';
           reveal.textContent = w.word;
           reveal.style.display = 'block';
         }
       }
 
-      function handleImageFile(file) {
+      async function handleImageFile(file) {
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = (e) => {
-          document.getElementById('ex4-preview-img').src = e.target.result;
+        const fb = document.getElementById('ex4-feedback');
+        const spinner = document.getElementById('ex4-spinner');
+        const reveal = document.getElementById('ex4-answer-reveal');
+
+        reader.onload = async (e) => {
+          const dataUrl = e.target.result;
+          const base64Image = dataUrl.split(',')[1];
+          const mimeType = file.type || 'image/jpeg';
+
+          document.getElementById('ex4-preview-img').src = dataUrl;
           document.getElementById('ex4-preview-wrap').classList.add('show');
-          document.getElementById('ex4-spinner').classList.add('show');
-          setTimeout(() => {
-            document.getElementById('ex4-spinner').classList.remove('show');
-            const fb = document.getElementById('ex4-feedback');
-            fb.textContent = 'Photo ready! Use Simulate buttons below to preview AI grading when offline.';
-            fb.className = 'feedback-banner correct show';
-          }, 900);
+          fb.className = 'feedback-banner';
+          fb.textContent = '';
+          reveal.style.display = 'none';
+          spinner.classList.add('show');
+
+          const targetWord = ex4Queue[ex4Index].word;
+
+          if (!GEMINI_API_KEY || GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY') {
+            spinner.classList.remove('show');
+            fb.textContent = 'Add your Gemini API key in index.html to enable automatic AI review, or use the Simulate buttons below.';
+            fb.className = 'feedback-banner wrong show';
+            return;
+          }
+
+          try {
+            const response = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{
+                    parts: [
+                      {
+                        text: `You are an Arabic teacher. Check if the handwritten Arabic word in this image correctly matches "${targetWord}". Reply in JSON ONLY: {"correct": true/false, "feedback": "short English feedback"}.`
+                      },
+                      {
+                        inline_data: { mime_type: mimeType, data: base64Image }
+                      }
+                    ]
+                  }]
+                })
+              }
+            );
+
+            const data = await response.json();
+            const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const cleanJson = rawText.replace(/```json|```/g, '').trim();
+            const result = JSON.parse(cleanJson);
+            handleEx4Result(Boolean(result.correct), result.feedback);
+          } catch (err) {
+            spinner.classList.remove('show');
+            fb.textContent = 'Could not review the image automatically. Check your API key or internet connection.';
+            fb.className = 'feedback-banner wrong show';
+          }
         };
         reader.readAsDataURL(file);
       }
