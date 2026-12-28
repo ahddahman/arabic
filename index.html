@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabic Lesson 1: ا ب ت ث ن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fda4af;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #ecfdf5 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+      line-height: 1.5;
+    }
+
+    .arabic {
+      font-family: 'Amiri', 'Traditional Arabic', 'Adobe Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .app-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    header .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .letters-pill {
+      display: inline-flex;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      background: var(--card);
+      padding: 0.45rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 0.4rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1 1 150px;
+      padding: 0.7rem 0.9rem;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); background: #f1f5f9; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Cards & Panels */
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .instruction {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.3rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-success { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+    .btn-success:hover { background: #d1fae5; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .btn-danger:hover { background: #ffe4e6; }
+    .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.84rem; border-radius: 999px; }
+
+    /* Exercise 1 */
+    .setup-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0;
+    }
+
+    .count-btn {
+      padding: 0.7rem 1.4rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .count-btn:hover, .count-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .progress-bar-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .flashcard {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      border: 2px dashed #c7d2fe;
+      border-radius: 18px;
+      padding: 2rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .disconnected-letters {
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.35rem;
+      line-height: 1.6;
+    }
+
+    .feedback-banner {
+      min-height: 2.2rem;
+      margin: 0.65rem auto;
+      padding: 0.6rem 1.1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: none;
+      max-width: 520px;
+    }
+    .feedback-banner.show { display: block; animation: popIn 0.2s ease; }
+    .feedback-banner.correct { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .feedback-banner.wrong { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    .next-under-q {
+      margin: 0.5rem auto 1.25rem;
+      display: none;
+    }
+    .next-under-q.show { display: inline-flex; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .option-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem 0.75rem;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+    .option-card.correct-choice {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .option-card.wrong-choice {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+      animation: shake 0.35s ease;
+    }
+
+    /* Exercise 2 - Extra vertical space so red tashkeel never overlaps instructions */
+    .ex2-instruction {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pron-word-box {
+      padding-top: 2.5rem;
+      padding-bottom: 1.5rem;
+      margin: 0 auto 1.25rem;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .pron-word {
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 2.2;
+      color: var(--text);
+      display: inline-block;
+    }
+
+    .tashkeel-red { color: #e11d48; }
+
+    .guide-pill {
+      display: inline-block;
+      background: #fef9c3;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .mic-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem auto 0.75rem;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .mic-btn:hover { transform: scale(1.06); }
+    .mic-btn.listening { animation: pulse 1.2s infinite; }
+
+    .mic-status {
+      font-size: 0.92rem;
+      color: var(--muted);
+      min-height: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sim-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    /* Exercise 3 */
+    .match-board {
+      position: relative;
+      padding: 0.75rem 0;
+      margin: 1rem 0;
+    }
+
+    .match-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .match-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .match-row.top-row { margin-bottom: 4.5rem; }
+
+    .match-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 0.5rem;
+      font-size: 1.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .match-card:hover { border-color: var(--primary); }
+    .match-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: scale(1.03);
+    }
+    .match-card.matched {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      cursor: default;
+    }
+    .match-card.wrong-shake {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      animation: shake 0.35s ease;
+    }
+
+    /* Exercise 4 */
+    .upload-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 1.25rem 0;
+    }
+
+    .preview-wrap {
+      display: none;
+      margin: 1rem auto;
+      max-width: 300px;
+      position: relative;
+    }
+    .preview-wrap.show { display: block; }
+    .preview-wrap img {
+      width: 100%;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+    }
+
+    .spinner {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 1rem auto;
+    }
+    .spinner.show { display: block; }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: fall 1.8s linear forwards;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .match-row { grid-template-columns: repeat(2, 1fr); }
+      .match-row.top-row { margin-bottom: 2.5rem; }
+      .disconnected-letters { font-size: 2.6rem; }
+      .pron-word { font-size: 3.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Arabic Lesson 1: Interactive Practice</h1>
+      <p class="subtitle">Practice connecting, pronouncing, matching, and writing the first five letters</p>
+      <div class="letters-pill arabic">
+        <span>ا</span><span>ب</span><span>ت</span><span>ث</span><span>ن</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="ex1">1. Connect Letters</button>
+      <button class="tab-btn" data-tab="ex2">2. Pronunciation</button>
+      <button class="tab-btn" data-tab="ex3">3. Match Pairs</button>
+      <button class="tab-btn" data-tab="ex4">4. Handwriting</button>
+    </nav>
+
+    <!-- EXERCISE 1 -->
+    <section id="ex1" class="panel active">
+      <div class="card">
+        <h2 class="card-title">Letter Connection Flashcards</h2>
+        <div id="ex1-setup">
+          <p class="instruction">Choose how many questions you would like to practice:</p>
+          <div class="setup-row">
+            <button class="count-btn" data-count="5">5 Questions</button>
+            <button class="count-btn" data-count="10">10 Questions</button>
+            <button class="count-btn" data-count="15">15 Questions</button>
+          </div>
+          <button id="ex1-start-btn" class="btn btn-primary">Start Quiz</button>
+        </div>
+
+        <div id="ex1-quiz" style="display:none;">
+          <div class="progress-bar-wrap">
+            <span id="ex1-progress">Question 1 / 5</span>
+            <span id="ex1-score">Score: 0</span>
+          </div>
+          <p class="instruction">Select the correctly connected word for the letters below:</p>
+          <div class="flashcard">
+            <div id="ex1-letters" class="disconnected-letters arabic"></div>
+          </div>
+
+          <div id="ex1-feedback" class="feedback-banner"></div>
+          <button id="ex1-next-btn" class="btn btn-primary next-under-q">Next Question →</button>
+
+          <div id="ex1-options" class="options-grid"></div>
+        </div>
+
+        <div id="ex1-done" style="display:none;">
+          <h3 style="font-size:1.5rem;margin-bottom:0.5rem;">Round Complete!</h3>
+          <p id="ex1-final-score" class="instruction"></p>
+          <p id="ex1-cycle-note" style="font-size:0.85rem;color:var(--primary);margin-bottom:1rem;"></p>
+          <button id="ex1-replay-btn" class="btn btn-primary">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE 2 -->
+    <section id="ex2" class="panel">
+      <div class="card">
+        <h2 class="card-title">AI Pronunciation Practice</h2>
+        <div class="progress-bar-wrap">
+          <span id="ex2-progress">Word 1 / 12</span>
+          <span id="ex2-score">Mastered: 0</span>
+        </div>
+
+        <p class="ex2-instruction">Read the word below aloud (pay attention to the red vowel markings):</p>
+        <div class="pron-word-box">
+          <div id="ex2-word" class="pron-word arabic"></div>
+          <div><span id="ex2-guide" class="guide-pill"></span></div>
+        </div>
+
+        <button id="ex2-mic-btn" class="mic-btn" title="Tap to speak">🎤</button>
+        <div id="ex2-mic-status" class="mic-status">Tap the microphone and read the word aloud.</div>
+
+        <div id="ex2-feedback" class="feedback-banner"></div>
+
+        <div class="sim-row">
+          <button id="ex2-listen-btn" class="btn btn-outline btn-sm">🔊 Listen to Correct Pronunciation</button>
+          <button id="ex2-sim-ok" class="btn btn-success btn-sm">✓ Simulate Correct</button>
+          <button id="ex2-sim-no" class="btn btn-danger btn-sm">✕ Simulate Incorrect</button>
+        </div>
+
+        <div style="margin-top:1.25rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+          <button id="ex2-next-btn" class="btn btn-primary">Next Word →</button>
+          <button id="ex2-replay-btn" class="btn btn-outline">New Round</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE 3 -->
+    <section id="ex3" class="panel">
+      <div class="card">
+        <h2 class="card-title">Match Letters to Words</h2>
+        <p class="instruction">Tap a disconnected letter card on the top row, then tap its matching connected word on the bottom row.</p>
+
+        <div class="match-board" id="match-board">
+          <svg id="match-svg" class="match-svg"></svg>
+          <div id="match-top" class="match-row top-row"></div>
+          <div id="match-bottom" class="match-row"></div>
+        </div>
+
+        <div id="ex3-feedback" class="feedback-banner"></div>
+        <div style="margin-top:1rem;">
+          <button id="ex3-new-round" class="btn btn-primary">New Round</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE 4 -->
+    <section id="ex4" class="panel">
+      <div class="card">
+        <h2 class="card-title">Handwriting Practice</h2>
+        <p class="instruction">Write the connected word for these letters on paper, then take a photo for review:</p>
+
+        <div class="flashcard">
+          <div id="ex4-letters" class="disconnected-letters arabic"></div>
+        </div>
+
+        <input type="file" id="ex4-camera-input" accept="image/*" capture="environment" style="display:none;" />
+        <input type="file" id="ex4-file-input" accept="image/*" style="display:none;" />
+
+        <div class="upload-actions">
+          <button id="ex4-camera-btn" class="btn btn-primary">📷 Take Photo</button>
+          <button id="ex4-upload-btn" class="btn btn-outline">🖼️ Upload Image</button>
+        </div>
+
+        <div id="ex4-preview-wrap" class="preview-wrap">
+          <img id="ex4-preview-img" alt="Handwriting preview" />
+          <div style="margin-top:0.5rem;">
+            <button id="ex4-retake-btn" class="btn btn-outline btn-sm">Remove / Retake</button>
+          </div>
+        </div>
+
+        <div id="ex4-spinner" class="spinner"></div>
+        <div id="ex4-feedback" class="feedback-banner"></div>
+        <div id="ex4-answer-reveal" class="arabic" style="font-size:2.4rem;font-weight:700;color:var(--primary);display:none;margin:0.5rem 0;"></div>
+
+        <div class="sim-row">
+          <button id="ex4-sim-ok" class="btn btn-success btn-sm">✓ Simulate Correct</button>
+          <button id="ex4-sim-no" class="btn btn-danger btn-sm">✕ Simulate Incorrect</button>
+        </div>
+
+        <div style="margin-top:1.25rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+          <button id="ex4-next-btn" class="btn btn-primary">Next Word →</button>
+          <button id="ex4-replay-btn" class="btn btn-outline">New Round</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ===== Utilities =====
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function playClapSound() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          [0, 0.14, 0.28, 0.44].forEach((offset) => {
+            const bufferSize = ctx.sampleRate * 0.12;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.03));
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1100;
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.35, ctx.currentTime + offset);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + offset + 0.12);
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            noise.start(ctx.currentTime + offset);
+          });
+        } catch (e) {}
+      }
+
+      function launchConfetti() {
+        const colors = ['#4f46e5', '#059669', '#f59e0b', '#e11d48', '#06b6d4'];
+        for (let i = 0; i < 36; i++) {
+          const el = document.createElement('div');
+          el.className = 'confetti-piece';
+          el.style.left = Math.random() * 100 + 'vw';
+          el.style.background = colors[i % colors.length];
+          el.style.animationDelay = Math.random() * 0.3 + 's';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2200);
+        }
+      }
+
+      function speakArabic(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ar-SA';
+        u.rate = 0.82;
+        window.speechSynthesis.speak(u);
+      }
+
+      function renderRedTashkeel(word) {
+        return word.replace(/([\u064B-\u0652])/g, '<span class="tashkeel-red">$1</span>');
+      }
+
+      function pickSmartPool(bank, masteredSet, wrongSet, count) {
+        let priority = bank.filter(item => wrongSet.has(item.id));
+        let unseen = bank.filter(item => !masteredSet.has(item.id) && !wrongSet.has(item.id));
+        let cycleReset = false;
+
+        if (priority.length + unseen.length === 0) {
+          masteredSet.clear();
+          wrongSet.clear();
+          unseen = [...bank];
+          cycleReset = true;
+        }
+        const combined = shuffle([...priority, ...shuffle(unseen)]);
+        return { list: combined.slice(0, Math.min(count, combined.length)), cycleReset };
+      }
+
+      // ===== Tabs =====
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          const panel = document.getElementById(btn.dataset.tab);
+          if (panel) panel.classList.add('active');
+          if (btn.dataset.tab === 'ex3') setTimeout(drawMatchLines, 50);
+        });
+      });
+
+      // ===== EXERCISE 1: Connect Letters (NO kashida) =====
+      const EX1_BANK = [
+        { id: 1, letters: 'ب ا ب', answer: 'باب', distractors: ['ب اب', 'با ب'] },
+        { id: 2, letters: 'ن ا ب', answer: 'ناب', distractors: ['ن اب', 'نا ب'] },
+        { id: 3, letters: 'ت ا ب', answer: 'تاب', distractors: ['ت اب', 'تا ب'] },
+        { id: 4, letters: 'ب ن ت', answer: 'بنت', distractors: ['بن ت', 'ب نت'] },
+        { id: 5, letters: 'ت ب ن', answer: 'تبن', distractors: ['تب ن', 'ت بن'] },
+        { id: 6, letters: 'ن ب ت', answer: 'نبت', distractors: ['نب ت', 'ن بت'] },
+        { id: 7, letters: 'ث ب ت', answer: 'ثبت', distractors: ['ثب ت', 'ث بت'] },
+        { id: 8, letters: 'ب ا ت', answer: 'بات', distractors: ['ب ات', 'با ت'] },
+        { id: 9, letters: 'ث ن ا', answer: 'ثنا', distractors: ['ث نا', 'ثن ا'] },
+        { id: 10, letters: 'ب ن ا', answer: 'بنا', distractors: ['ب نا', 'بن ا'] },
+        { id: 11, letters: 'ا ن ا', answer: 'انا', distractors: ['ان ا', 'ا نا'] },
+        { id: 12, letters: 'ا ب ا', answer: 'ابا', distractors: ['اب ا', 'ا با'] },
+        { id: 13, letters: 'ن ت ب', answer: 'نتب', distractors: ['نت ب', 'ن تب'] },
+        { id: 14, letters: 'ت ن ب', answer: 'تنب', distractors: ['تن ب', 'ت نب'] },
+        { id: 15, letters: 'ب ت ث', answer: 'بتث', distractors: ['بت ث', 'ب تث'] }
+      ];
+
+      let ex1Count = 5;
+      let ex1Mastered = new Set();
+      let ex1Wrong = new Set();
+      let ex1Queue = [];
+      let ex1Index = 0;
+      let ex1Score = 0;
+      let ex1Solved = false;
+
+      const countBtns = document.querySelectorAll('.count-btn');
+      countBtns[0].classList.add('selected');
+      countBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          countBtns.forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          ex1Count = Number(btn.dataset.count);
+        });
+      });
+
+      function startEx1() {
+        const picked = pickSmartPool(EX1_BANK, ex1Mastered, ex1Wrong, ex1Count);
+        ex1Queue = picked.list;
+        ex1Index = 0;
+        ex1Score = 0;
+        document.getElementById('ex1-setup').style.display = 'none';
+        document.getElementById('ex1-done').style.display = 'none';
+        document.getElementById('ex1-quiz').style.display = 'block';
+        document.getElementById('ex1-cycle-note').textContent = picked.cycleReset
+          ? 'All words mastered! Starting a fresh cycle.'
+          : '';
+        renderEx1Question();
+      }
+
+      function renderEx1Question() {
+        const q = ex1Queue[ex1Index];
+        ex1Solved = false;
+        document.getElementById('ex1-progress').textContent = `Question ${ex1Index + 1} / ${ex1Queue.length}`;
+        document.getElementById('ex1-score').textContent = `Score: ${ex1Score}`;
+        document.getElementById('ex1-letters').textContent = q.letters;
+        const fb = document.getElementById('ex1-feedback');
+        fb.className = 'feedback-banner';
+        fb.textContent = '';
+        document.getElementById('ex1-next-btn').classList.remove('show');
+        renderEx1Options(q);
+      }
+
+      function renderEx1Options(q) {
+        const container = document.getElementById('ex1-options');
+        container.innerHTML = '';
+        const opts = shuffle([q.answer, ...q.distractors]);
+        opts.forEach(text => {
+          const card = document.createElement('button');
+          card.className = 'option-card arabic';
+          card.textContent = text;
+          card.addEventListener('click', () => {
+            if (ex1Solved) return;
+            const fb = document.getElementById('ex1-feedback');
+            if (text === q.answer) {
+              ex1Solved = true;
+              ex1Score++;
+              ex1Mastered.add(q.id);
+              ex1Wrong.delete(q.id);
+              card.classList.add('correct-choice');
+              fb.textContent = 'Excellent!';
+              fb.className = 'feedback-banner correct show';
+              document.getElementById('ex1-score').textContent = `Score: ${ex1Score}`;
+              document.getElementById('ex1-next-btn').classList.add('show');
+              playClapSound();
+              launchConfetti();
+            } else {
+              ex1Wrong.add(q.id);
+              fb.textContent = 'Try again! The options have been shuffled.';
+              fb.className = 'feedback-banner wrong show';
+              card.classList.add('wrong-choice');
+              setTimeout(() => renderEx1Options(q), 380);
+            }
+          });
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById('ex1-start-btn').addEventListener('click', startEx1);
+      document.getElementById('ex1-next-btn').addEventListener('click', () => {
+        ex1Index++;
+        if (ex1Index >= ex1Queue.length) {
+          document.getElementById('ex1-quiz').style.display = 'none';
+          document.getElementById('ex1-done').style.display = 'block';
+          document.getElementById('ex1-final-score').textContent = `You scored ${ex1Score} out of ${ex1Queue.length}.`;
+        } else {
+          renderEx1Question();
+        }
+      });
+      document.getElementById('ex1-replay-btn').addEventListener('click', startEx1);
+
+      // ===== EXERCISE 2: Pronunciation (NO tanween, NO shadda, NO diacritic on final letter) =====
+      const EX2_BANK = [
+        { id: 1, display: 'أَنا', plain: 'انا', guide: 'ana' },
+        { id: 2, display: 'بَاب', plain: 'باب', guide: 'baab' },
+        { id: 3, display: 'تَاب', plain: 'تاب', guide: 'taab' },
+        { id: 4, display: 'نَاب', plain: 'ناب', guide: 'naab' },
+        { id: 5, display: 'بَات', plain: 'بات', guide: 'baat' },
+        { id: 6, display: 'بِنْت', plain: 'بنت', guide: 'bint' },
+        { id: 7, display: 'نَبَت', plain: 'نبت', guide: 'nabat' },
+        { id: 8, display: 'ثَبَت', plain: 'ثبت', guide: 'thabat' },
+        { id: 9, display: 'بَنَا', plain: 'بنا', guide: 'banaa' },
+        { id: 10, display: 'ثَنَا', plain: 'ثنا', guide: 'thanaa' },
+        { id: 11, display: 'تِبْن', plain: 'تبن', guide: 'tibn' },
+        { id: 12, display: 'أَبَا', plain: 'ابا', guide: 'abaa' }
+      ];
+
+      let ex2Mastered = new Set();
+      let ex2Wrong = new Set();
+      let ex2Queue = [];
+      let ex2Index = 0;
+
+      function startEx2() {
+        ex2Queue = pickSmartPool(EX2_BANK, ex2Mastered, ex2Wrong, EX2_BANK.length).list;
+        ex2Index = 0;
+        renderEx2Word();
+      }
+
+      function renderEx2Word() {
+        const w = ex2Queue[ex2Index];
+        document.getElementById('ex2-progress').textContent = `Word ${ex2Index + 1} / ${ex2Queue.length}`;
+        document.getElementById('ex2-score').textContent = `Mastered: ${ex2Mastered.size}`;
+        document.getElementById('ex2-word').innerHTML = renderRedTashkeel(w.display);
+        document.getElementById('ex2-guide').textContent = `Pronunciation guide: "${w.guide}"`;
+        const fb = document.getElementById('ex2-feedback');
+        fb.className = 'feedback-banner';
+        fb.textContent = '';
+        document.getElementById('ex2-mic-status').textContent = 'Tap the microphone and read the word aloud.';
+      }
+
+      function handleEx2Result(isCorrect) {
+        const w = ex2Queue[ex2Index];
+        const fb = document.getElementById('ex2-feedback');
+        if (isCorrect) {
+          ex2Mastered.add(w.id);
+          ex2Wrong.delete(w.id);
+          fb.textContent = 'Excellent!';
+          fb.className = 'feedback-banner correct show';
+          document.getElementById('ex2-score').textContent = `Mastered: ${ex2Mastered.size}`;
+          playClapSound();
+          launchConfetti();
+        } else {
+          ex2Wrong.add(w.id);
+          fb.textContent = 'Not quite right. Listen to the correct pronunciation and try again!';
+          fb.className = 'feedback-banner wrong show';
+        }
+      }
+
+      const micBtn = document.getElementById('ex2-mic-btn');
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      micBtn.addEventListener('click', () => {
+        const status = document.getElementById('ex2-mic-status');
+        if (!SpeechRecognition) {
+          status.textContent = 'Speech recognition is not supported here. Use Chrome or the Simulate buttons below.';
+          return;
+        }
+        try {
+          const rec = new SpeechRecognition();
+          rec.lang = 'ar-SA';
+          rec.interimResults = false;
+          micBtn.classList.add('listening');
+          status.textContent = 'Listening... speak now.';
+
+          rec.onresult = (e) => {
+            const spoken = e.results[0][0].transcript.replace(/\s+/g, '');
+            const target = ex2Queue[ex2Index].plain.replace(/\s+/g, '');
+            const ok = spoken.includes(target) || target.includes(spoken);
+            handleEx2Result(ok);
+            status.textContent = `You said: "${e.results[0][0].transcript}"`;
+          };
+          rec.onerror = () => {
+            status.textContent = 'Microphone access is blocked. Please allow it or use the Simulate buttons below.';
+          };
+          rec.onend = () => {
+            micBtn.classList.remove('listening');
+          };
+          rec.start();
+        } catch (err) {
+          micBtn.classList.remove('listening');
+          status.textContent = 'Could not connect to speech recognition. Please use the Simulate buttons below.';
+        }
+      });
+
+      document.getElementById('ex2-listen-btn').addEventListener('click', () => speakArabic(ex2Queue[ex2Index].plain));
+      document.getElementById('ex2-sim-ok').addEventListener('click', () => handleEx2Result(true));
+      document.getElementById('ex2-sim-no').addEventListener('click', () => handleEx2Result(false));
+      document.getElementById('ex2-next-btn').addEventListener('click', () => {
+        ex2Index = (ex2Index + 1) % ex2Queue.length;
+        renderEx2Word();
+      });
+      document.getElementById('ex2-replay-btn').addEventListener('click', startEx2);
+      startEx2();
+
+      // ===== EXERCISE 3: Match Pairs =====
+      const EX3_BANK = [
+        { id: 1, letters: 'ب ا ب', word: 'باب' },
+        { id: 2, letters: 'ب ن ت', word: 'بنت' },
+        { id: 3, letters: 'ن ب ت', word: 'نبت' },
+        { id: 4, letters: 'ث ب ت', word: 'ثبت' },
+        { id: 5, letters: 'ت ا ب', word: 'تاب' },
+        { id: 6, letters: 'ن ا ب', word: 'ناب' },
+        { id: 7, letters: 'ب ا ت', word: 'بات' },
+        { id: 8, letters: 'ت ب ن', word: 'تبن' }
+      ];
+
+      let ex3Mastered = new Set();
+      let ex3Wrong = new Set();
+      let ex3Pairs = [];
+      let ex3SelectedTop = null;
+      let ex3Matches = [];
+
+      function startEx3() {
+        ex3Pairs = pickSmartPool(EX3_BANK, ex3Mastered, ex3Wrong, 4).list;
+        ex3SelectedTop = null;
+        ex3Matches = [];
+        const fb = document.getElementById('ex3-feedback');
+        fb.className = 'feedback-banner';
+        fb.textContent = '';
+
+        const topRow = document.getElementById('match-top');
+        const bottomRow = document.getElementById('match-bottom');
+        topRow.innerHTML = '';
+        bottomRow.innerHTML = '';
+
+        ex3Pairs.forEach(p => {
+          const el = document.createElement('div');
+          el.className = 'match-card arabic';
+          el.textContent = p.letters;
+          el.dataset.id = p.id;
+          el.addEventListener('click', () => {
+            if (el.classList.contains('matched')) return;
+            topRow.querySelectorAll('.match-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            ex3SelectedTop = el;
+          });
+          topRow.appendChild(el);
+        });
+
+        shuffle(ex3Pairs).forEach(p => {
+          const el = document.createElement('div');
+          el.className = 'match-card arabic';
+          el.textContent = p.word;
+          el.dataset.id = p.id;
+          el.addEventListener('click', () => {
+            if (el.classList.contains('matched') || !ex3SelectedTop) return;
+            const fbEl = document.getElementById('ex3-feedback');
+            if (ex3SelectedTop.dataset.id === el.dataset.id) {
+              const id = Number(el.dataset.id);
+              ex3Mastered.add(id);
+              ex3Wrong.delete(id);
+              ex3SelectedTop.classList.remove('selected');
+              ex3SelectedTop.classList.add('matched');
+              el.classList.add('matched');
+              ex3Matches.push({ top: ex3SelectedTop, bottom: el });
+              ex3SelectedTop = null;
+              drawMatchLines();
+
+              if (ex3Matches.length === ex3Pairs.length) {
+                fbEl.textContent = 'Excellent! All pairs matched!';
+                fbEl.className = 'feedback-banner correct show';
+                playClapSound();
+                launchConfetti();
+              }
+            } else {
+              ex3Wrong.add(Number(ex3SelectedTop.dataset.id));
+              fbEl.textContent = 'Try again!';
+              fbEl.className = 'feedback-banner wrong show';
+              const t = ex3SelectedTop;
+              t.classList.add('wrong-shake');
+              el.classList.add('wrong-shake');
+              setTimeout(() => {
+                t.classList.remove('wrong-shake', 'selected');
+                el.classList.remove('wrong-shake');
+              }, 380);
+              ex3SelectedTop = null;
+            }
+          });
+          bottomRow.appendChild(el);
+        });
+        drawMatchLines();
+      }
+
+      function drawMatchLines() {
+        const svg = document.getElementById('match-svg');
+        const board = document.getElementById('match-board');
+        if (!svg || !board) return;
+        const bRect = board.getBoundingClientRect();
+        svg.innerHTML = '';
+        ex3Matches.forEach(pair => {
+          const r1 = pair.top.getBoundingClientRect();
+          const r2 = pair.bottom.getBoundingClientRect();
+          const x1 = r1.left + r1.width / 2 - bRect.left;
+          const y1 = r1.bottom - bRect.top;
+          const x2 = r2.left + r2.width / 2 - bRect.left;
+          const y2 = r2.top - bRect.top;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          const midY = (y1 + y2) / 2;
+          path.setAttribute('d', `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
+          path.setAttribute('stroke', '#059669');
+          path.setAttribute('stroke-width', '3.5');
+          path.setAttribute('fill', 'none');
+          svg.appendChild(path);
+        });
+      }
+
+      window.addEventListener('resize', drawMatchLines);
+      document.getElementById('ex3-new-round').addEventListener('click', startEx3);
+      startEx3();
+
+      // ===== EXERCISE 4: Handwriting =====
+      const EX4_BANK = [
+        { id: 1, letters: 'ب ا ب', word: 'باب' },
+        { id: 2, letters: 'ب ن ت', word: 'بنت' },
+        { id: 3, letters: 'ت ا ب', word: 'تاب' },
+        { id: 4, letters: 'ن ب ت', word: 'نبت' },
+        { id: 5, letters: 'ث ب ت', word: 'ثبت' },
+        { id: 6, letters: 'ب ا ت', word: 'بات' }
+      ];
+
+      let ex4Mastered = new Set();
+      let ex4Wrong = new Set();
+      let ex4Queue = [];
+      let ex4Index = 0;
+
+      function startEx4() {
+        ex4Queue = pickSmartPool(EX4_BANK, ex4Mastered, ex4Wrong, EX4_BANK.length).list;
+        ex4Index = 0;
+        renderEx4Word();
+      }
+
+      function renderEx4Word() {
+        const w = ex4Queue[ex4Index];
+        document.getElementById('ex4-letters').textContent = w.letters;
+        document.getElementById('ex4-preview-wrap').classList.remove('show');
+        document.getElementById('ex4-spinner').classList.remove('show');
+        document.getElementById('ex4-answer-reveal').style.display = 'none';
+        const fb = document.getElementById('ex4-feedback');
+        fb.className = 'feedback-banner';
+        fb.textContent = '';
+      }
+
+      function handleEx4Result(isCorrect) {
+        const w = ex4Queue[ex4Index];
+        const fb = document.getElementById('ex4-feedback');
+        const reveal = document.getElementById('ex4-answer-reveal');
+        document.getElementById('ex4-spinner').classList.remove('show');
+        if (isCorrect) {
+          ex4Mastered.add(w.id);
+          ex4Wrong.delete(w.id);
+          fb.textContent = 'Excellent! Great handwriting!';
+          fb.className = 'feedback-banner correct show';
+          reveal.style.display = 'none';
+          playClapSound();
+          launchConfetti();
+        } else {
+          ex4Wrong.add(w.id);
+          fb.textContent = 'Check the letter connections and dots, then try again!';
+          fb.className = 'feedback-banner wrong show';
+          reveal.textContent = w.word;
+          reveal.style.display = 'block';
+        }
+      }
+
+      function handleImageFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById('ex4-preview-img').src = e.target.result;
+          document.getElementById('ex4-preview-wrap').classList.add('show');
+          document.getElementById('ex4-spinner').classList.add('show');
+          setTimeout(() => {
+            document.getElementById('ex4-spinner').classList.remove('show');
+            const fb = document.getElementById('ex4-feedback');
+            fb.textContent = 'Photo ready! Use Simulate buttons below to preview AI grading when offline.';
+            fb.className = 'feedback-banner correct show';
+          }, 900);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('ex4-camera-btn').addEventListener('click', () => document.getElementById('ex4-camera-input').click());
+      document.getElementById('ex4-upload-btn').addEventListener('click', () => document.getElementById('ex4-file-input').click());
+      document.getElementById('ex4-camera-input').addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+      document.getElementById('ex4-file-input').addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+      document.getElementById('ex4-retake-btn').addEventListener('click', () => {
+        document.getElementById('ex4-preview-wrap').classList.remove('show');
+        document.getElementById('ex4-camera-input').value = '';
+        document.getElementById('ex4-file-input').value = '';
+      });
+      document.getElementById('ex4-sim-ok').addEventListener('click', () => handleEx4Result(true));
+      document.getElementById('ex4-sim-no').addEventListener('click', () => handleEx4Result(false));
+      document.getElementById('ex4-next-btn').addEventListener('click', () => {
+        ex4Index = (ex4Index + 1) % ex4Queue.length;
+        renderEx4Word();
+      });
+      document.getElementById('ex4-replay-btn').addEventListener('click', startEx4);
+      startEx4();
+    });
+  </script>
+</body>
+</html>
